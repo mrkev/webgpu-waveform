@@ -10,6 +10,16 @@ import rehypeSlug from "rehype-slug";
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [react(), mdx({ rehypePlugins: [highlight, rehypeSlug] }) as any],
+  // The workspace lib `webgpu-waveform-react` resolves its own copy of React
+  // (peer dep pinned to 19.2.0) from its own node_modules, while the site uses
+  // 19.2.4. Without dedupe, the production `vite build` bundles BOTH copies, so
+  // the lib's hooks hit a null dispatcher at runtime:
+  // "Cannot read properties of null (reading 'useState')". (Dev happens to
+  // collapse to one copy via optimizeDeps, which is why it only broke in prod.)
+  // Deduping forces a single React/ReactDOM copy in both build and dev.
+  resolve: {
+    dedupe: ["react", "react-dom"],
+  },
   build: {
     outDir: "../../docs",
     rollupOptions: {

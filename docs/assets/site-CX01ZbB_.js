@@ -62,7 +62,7 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
 * This source code is licensed under the MIT license found in the
 * LICENSE file in the root directory of this source tree.
 */
-var require_react_production$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
+var require_react_production = /* @__PURE__ */ __commonJSMin(((exports) => {
 	var REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = Symbol.for("react.suspense"), REACT_MEMO_TYPE = Symbol.for("react.memo"), REACT_LAZY_TYPE = Symbol.for("react.lazy"), REACT_ACTIVITY_TYPE = Symbol.for("react.activity"), MAYBE_ITERATOR_SYMBOL = Symbol.iterator;
 	function getIteratorFn(maybeIterable) {
 		if (null === maybeIterable || "object" !== typeof maybeIterable) return null;
@@ -413,8 +413,8 @@ var require_react_production$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
 }));
 //#endregion
 //#region ../../node_modules/.pnpm/react@19.2.4/node_modules/react/index.js
-var require_react$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	module.exports = require_react_production$1();
+var require_react = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	module.exports = require_react_production();
 }));
 //#endregion
 //#region ../../node_modules/.pnpm/scheduler@0.27.0/node_modules/scheduler/cjs/scheduler.production.js
@@ -674,7 +674,7 @@ var require_scheduler = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 * LICENSE file in the root directory of this source tree.
 */
 var require_react_dom_production = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var React = require_react$1();
+	var React = require_react();
 	function formatProdErrorMessage(code) {
 		var url = "https://react.dev/errors/" + code;
 		if (1 < arguments.length) {
@@ -829,7 +829,7 @@ var require_react_dom = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 * LICENSE file in the root directory of this source tree.
 */
 var require_react_dom_client_production = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var Scheduler = require_scheduler(), React = require_react$1(), ReactDOM = require_react_dom();
+	var Scheduler = require_scheduler(), React = require_react(), ReactDOM = require_react_dom();
 	function formatProdErrorMessage(code) {
 		var url = "https://react.dev/errors/" + code;
 		if (1 < arguments.length) {
@@ -9922,7 +9922,7 @@ var require_client = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 * This source code is licensed under the MIT license found in the
 * LICENSE file in the root directory of this source tree.
 */
-var require_react_jsx_runtime_production$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
+var require_react_jsx_runtime_production = /* @__PURE__ */ __commonJSMin(((exports) => {
 	var REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element"), REACT_FRAGMENT_TYPE = Symbol.for("react.fragment");
 	function jsxProd(type, config, maybeKey) {
 		var key = null;
@@ -9947,131 +9947,16 @@ var require_react_jsx_runtime_production$1 = /* @__PURE__ */ __commonJSMin(((exp
 }));
 //#endregion
 //#region ../../node_modules/.pnpm/react@19.2.4/node_modules/react/jsx-runtime.js
-var require_jsx_runtime$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	module.exports = require_react_jsx_runtime_production$1();
-}));
-//#endregion
-//#region ../../node_modules/.pnpm/react-github-btn@1.4.0_react@19.2.4/node_modules/react-github-btn/index.js
-var import_client = /* @__PURE__ */ __toESM(require_client(), 1);
-var import_jsx_runtime = require_jsx_runtime$1();
-var import_react$1 = /* @__PURE__ */ __toESM(require_react$1(), 1);
-//#endregion
-//#region ../../node_modules/.pnpm/react@19.2.0/node_modules/react/cjs/react.production.js
-/**
-* @license React
-* react.production.js
-*
-* Copyright (c) Meta Platforms, Inc. and affiliates.
-*
-* This source code is licensed under the MIT license found in the
-* LICENSE file in the root directory of this source tree.
-*/
-var require_react_production = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var REACT_FORWARD_REF_TYPE = Symbol.for("react.forward_ref");
-	var ReactNoopUpdateQueue = {
-		isMounted: function() {
-			return !1;
-		},
-		enqueueForceUpdate: function() {},
-		enqueueReplaceState: function() {},
-		enqueueSetState: function() {}
-	}, assign = Object.assign, emptyObject = {};
-	function Component(props, context, updater) {
-		this.props = props;
-		this.context = context;
-		this.refs = emptyObject;
-		this.updater = updater || ReactNoopUpdateQueue;
-	}
-	Component.prototype.isReactComponent = {};
-	Component.prototype.setState = function(partialState, callback) {
-		if ("object" !== typeof partialState && "function" !== typeof partialState && null != partialState) throw Error("takes an object of state variables to update or a function which returns an object of state variables.");
-		this.updater.enqueueSetState(this, partialState, callback, "setState");
-	};
-	Component.prototype.forceUpdate = function(callback) {
-		this.updater.enqueueForceUpdate(this, callback, "forceUpdate");
-	};
-	function ComponentDummy() {}
-	ComponentDummy.prototype = Component.prototype;
-	function PureComponent(props, context, updater) {
-		this.props = props;
-		this.context = context;
-		this.refs = emptyObject;
-		this.updater = updater || ReactNoopUpdateQueue;
-	}
-	var pureComponentPrototype = PureComponent.prototype = new ComponentDummy();
-	pureComponentPrototype.constructor = PureComponent;
-	assign(pureComponentPrototype, Component.prototype);
-	pureComponentPrototype.isPureReactComponent = !0;
-	Array.isArray;
-	var ReactSharedInternals = {
-		H: null,
-		A: null,
-		T: null,
-		S: null
-	};
-	exports.forwardRef = function(render) {
-		return {
-			$$typeof: REACT_FORWARD_REF_TYPE,
-			render
-		};
-	};
-	exports.useEffect = function(create, deps) {
-		return ReactSharedInternals.H.useEffect(create, deps);
-	};
-	exports.useRef = function(initialValue) {
-		return ReactSharedInternals.H.useRef(initialValue);
-	};
-	exports.useState = function(initialState) {
-		return ReactSharedInternals.H.useState(initialState);
-	};
-	exports.version = "19.2.0";
-}));
-//#endregion
-//#region ../../node_modules/.pnpm/react@19.2.0/node_modules/react/index.js
-var require_react = /* @__PURE__ */ __commonJSMin(((exports, module) => {
-	module.exports = require_react_production();
-}));
-//#endregion
-//#region ../../node_modules/.pnpm/react@19.2.0/node_modules/react/cjs/react-jsx-runtime.production.js
-/**
-* @license React
-* react-jsx-runtime.production.js
-*
-* Copyright (c) Meta Platforms, Inc. and affiliates.
-*
-* This source code is licensed under the MIT license found in the
-* LICENSE file in the root directory of this source tree.
-*/
-var require_react_jsx_runtime_production = /* @__PURE__ */ __commonJSMin(((exports) => {
-	var REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element");
-	function jsxProd(type, config, maybeKey) {
-		var key = null;
-		void 0 !== maybeKey && (key = "" + maybeKey);
-		void 0 !== config.key && (key = "" + config.key);
-		if ("key" in config) {
-			maybeKey = {};
-			for (var propName in config) "key" !== propName && (maybeKey[propName] = config[propName]);
-		} else maybeKey = config;
-		config = maybeKey.ref;
-		return {
-			$$typeof: REACT_ELEMENT_TYPE,
-			type,
-			key,
-			ref: void 0 !== config ? config : null,
-			props: maybeKey
-		};
-	}
-	exports.jsx = jsxProd;
-}));
-//#endregion
-//#region ../../node_modules/.pnpm/react@19.2.0/node_modules/react/jsx-runtime.js
 var require_jsx_runtime = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	module.exports = require_react_jsx_runtime_production();
 }));
 //#endregion
+//#region ../../node_modules/.pnpm/react-github-btn@1.4.0_react@19.2.4/node_modules/react-github-btn/index.js
+var import_client = /* @__PURE__ */ __toESM(require_client(), 1);
+var import_jsx_runtime = require_jsx_runtime();
+var import_react = /* @__PURE__ */ __toESM(require_react(), 1);
+//#endregion
 //#region ../webgpu-waveform-react/dist/webgpu-waveform-react.js
-var import_react = require_react();
-var import_jsx_runtime$1 = require_jsx_runtime();
 function mergeRefsReact16(refs) {
 	return (value) => {
 		for (const ref of refs) assignRef(ref, value);
@@ -12920,11 +12805,11 @@ var GPUWaveform = (0, import_react.forwardRef)(function GPUWaveformImpl({ audioB
 		scale,
 		width
 	]);
-	if (renderer.status === "error") return /* @__PURE__ */ (0, import_jsx_runtime$1.jsx)("pre", {
+	if (renderer.status === "error") return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("pre", {
 		style: { color: "red" },
 		children: renderer.error instanceof Error ? renderer.error.message : String(renderer.error)
 	});
-	return /* @__PURE__ */ (0, import_jsx_runtime$1.jsx)("canvas", {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("canvas", {
 		ref: (cref) => {
 			mergeRefs([canvasRef, ref])(cref);
 		},
@@ -12935,11 +12820,11 @@ var GPUWaveform = (0, import_react.forwardRef)(function GPUWaveformImpl({ audioB
 });
 //#endregion
 //#region ../../node_modules/.pnpm/react-error-boundary@6.1.1_react@19.2.4/node_modules/react-error-boundary/dist/react-error-boundary.js
-var h = (0, import_react$1.createContext)(null), c = {
+var h = (0, import_react.createContext)(null), c = {
 	didCatch: !1,
 	error: null
 };
-var m = class extends import_react$1.Component {
+var m = class extends import_react.Component {
 	constructor(e) {
 		super(e), this.resetErrorBoundary = this.resetErrorBoundary.bind(this), this.state = c;
 	}
@@ -12976,11 +12861,11 @@ var m = class extends import_react$1.Component {
 				resetErrorBoundary: this.resetErrorBoundary
 			};
 			if (typeof t == "function") i = t(u);
-			else if (o) i = (0, import_react$1.createElement)(o, u);
+			else if (o) i = (0, import_react.createElement)(o, u);
 			else if (s !== void 0) i = s;
 			else throw a;
 		}
-		return (0, import_react$1.createElement)(h.Provider, { value: {
+		return (0, import_react.createElement)(h.Provider, { value: {
 			didCatch: n,
 			error: a,
 			resetErrorBoundary: this.resetErrorBoundary
@@ -15790,15 +15675,15 @@ async function loadSound(audioContext, url) {
 	return audioContext.decodeAudioData(arrayBuffer);
 }
 function RenderPromise({ promise, render }) {
-	return render((0, import_react$1.use)(promise));
+	return render((0, import_react.use)(promise));
 }
 //#endregion
 //#region src/Examples.tsx
 function Example({ render }) {
-	const [promise] = (0, import_react$1.useState)(() => loadSound(audioContext, "Cow-Shaped.wav"));
+	const [promise] = (0, import_react.useState)(() => loadSound(audioContext, "Cow-Shaped.wav"));
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(m, {
 		fallbackRender: ({ error }) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", { children: ["error: ", `${error}`] }),
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_react$1.Suspense, {
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_react.Suspense, {
 			fallback: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: "loading..." }),
 			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RenderPromise, {
 				promise,
@@ -15812,9 +15697,9 @@ async function example1(canvas, audioBuffer) {
 	(await GPUWaveformRenderer.create(channelData))?.render(canvas, 800, 0);
 }
 function Example1({ audioBuffer }) {
-	const canvasRef = (0, import_react$1.useRef)(null);
+	const canvasRef = (0, import_react.useRef)(null);
 	const renderer = useWaveformRenderer(audioBuffer);
-	(0, import_react$1.useEffect)(() => {
+	(0, import_react.useEffect)(() => {
 		if (canvasRef.current == null) return;
 		example1(canvasRef.current, audioBuffer).catch(console.error);
 	}, [renderer, audioBuffer]);
@@ -15833,9 +15718,9 @@ function Example1({ audioBuffer }) {
 	});
 }
 function Example2({ audioBuffer, width, height }) {
-	const canvasRef = (0, import_react$1.useRef)(null);
+	const canvasRef = (0, import_react.useRef)(null);
 	const renderer = useWaveformRenderer(audioBuffer);
-	(0, import_react$1.useEffect)(() => {
+	(0, import_react.useEffect)(() => {
 		if (renderer.status !== "ready") return;
 		renderer.instance.render(canvasRef.current, audioBuffer.length / width, 0);
 	}, [
@@ -16324,7 +16209,7 @@ var require_log = /* @__PURE__ */ __commonJSMin(((exports) => {
 var require_DraggableCore = /* @__PURE__ */ __commonJSMin(((exports) => {
 	Object.defineProperty(exports, "__esModule", { value: true });
 	exports.default = void 0;
-	var React = _interopRequireWildcard(require_react$1());
+	var React = _interopRequireWildcard(require_react());
 	var _propTypes = _interopRequireDefault(require_prop_types());
 	var _reactDom = _interopRequireDefault(require_react_dom());
 	var _domFns = require_domFns();
@@ -16563,7 +16448,7 @@ var require_Draggable = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 	});
 	exports.default = void 0;
-	var React = _interopRequireWildcard(require_react$1());
+	var React = _interopRequireWildcard(require_react());
 	var _propTypes = _interopRequireDefault(require_prop_types());
 	var _reactDom = _interopRequireDefault(require_react_dom());
 	var _clsx = require_clsx();
@@ -16810,7 +16695,7 @@ var require_cjs = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 var require_utils = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.__esModule = true;
 	exports.cloneElement = cloneElement;
-	var _react = _interopRequireDefault(require_react$1());
+	var _react = _interopRequireDefault(require_react());
 	function _interopRequireDefault(e) {
 		return e && e.__esModule ? e : { default: e };
 	}
@@ -16936,7 +16821,7 @@ var require_propTypes = /* @__PURE__ */ __commonJSMin(((exports) => {
 var require_Resizable = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.__esModule = true;
 	exports.default = void 0;
-	var React = _interopRequireWildcard(require_react$1());
+	var React = _interopRequireWildcard(require_react());
 	var _reactDraggable = require_cjs();
 	var _utils = require_utils();
 	var _propTypes = require_propTypes();
@@ -17182,7 +17067,7 @@ var require_Resizable = /* @__PURE__ */ __commonJSMin(((exports) => {
 var require_ResizableBox = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.__esModule = true;
 	exports.default = void 0;
-	var React = _interopRequireWildcard(require_react$1());
+	var React = _interopRequireWildcard(require_react());
 	var _propTypes = _interopRequireDefault(require_prop_types());
 	var _Resizable = _interopRequireDefault(require_Resizable());
 	var _propTypes2 = require_propTypes();
@@ -17360,11 +17245,11 @@ var canvas = document.createElement("canvas");
 canvas.width = 100;
 canvas.height = 100;
 function Playground({ audioBuffer }) {
-	const [offsetFr, setOffsetFr] = (0, import_react$1.useState)(0);
-	const [frPerPx, setFrPerPx] = (0, import_react$1.useState)(441);
-	const [color, setColor] = (0, import_react$1.useState)("#00FF00");
-	const [width, setWidth] = (0, import_react$1.useState)(400);
-	const [height, setHeight] = (0, import_react$1.useState)(200);
+	const [offsetFr, setOffsetFr] = (0, import_react.useState)(0);
+	const [frPerPx, setFrPerPx] = (0, import_react.useState)(441);
+	const [color, setColor] = (0, import_react.useState)("#00FF00");
+	const [width, setWidth] = (0, import_react.useState)(400);
+	const [height, setHeight] = (0, import_react.useState)(200);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		style: {
 			display: "flex",
@@ -17477,7 +17362,7 @@ function Playground({ audioBuffer }) {
 function HID({ h = "h4", id, children }) {
 	return (0, import_jsx_runtime.jsx)("a", {
 		href: `#${id}`,
-		children: import_react$1.createElement(h, { id }, ...Array.isArray(children) ? children : [children])
+		children: import_react.createElement(h, { id }, ...Array.isArray(children) ? children : [children])
 	});
 }
 function _createMdxContent(props) {
@@ -19021,5 +18906,5 @@ function MDXContent(props = {}) {
 }
 //#endregion
 //#region src/main.tsx
-import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_react$1.StrictMode, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MDXContent, {}) }));
+import_client.createRoot(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_react.StrictMode, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MDXContent, {}) }));
 //#endregion
