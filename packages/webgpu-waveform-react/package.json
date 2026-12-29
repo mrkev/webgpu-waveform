@@ -20,7 +20,7 @@
   "sideEffects": false,
   "scripts": {
     "dev": "vite build -c vite.config.ts --watch",
-    "build": "vite build -c vite.config.ts --emptyOutDir",
+    "build": "tsc && vite build -c vite.config.ts --emptyOutDir",
     "preview": "vite preview",
     "test": "echo 'no tests atm'"
   },
