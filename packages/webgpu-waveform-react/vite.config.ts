@@ -5,7 +5,7 @@ import dts from "vite-plugin-dts";
 // https://vitejs.dev/config/
 export default defineConfig({
   logLevel: "info",
-  plugins: [dts({ rollupTypes: true })],
+  plugins: [dts({ bundleTypes: true })],
   server: { port: 5174 },
   build: {
     outDir: "dist",

@@ -11,19 +11,19 @@
     "lint": "eslint"
   },
   "devDependencies": {
-    "@changesets/cli": "^2.30.0",
+    "@changesets/cli": "^3.2.0",
     "@eslint/js": "^10.0.1",
-    "eslint": "^10.1.0",
+    "eslint": "^10.17.0",
     "eslint-plugin-react": "^7.37.5",
-    "eslint-plugin-react-hooks": "^7.0.1",
-    "eslint-plugin-react-refresh": "^0.5.2",
-    "globals": "^17.4.0",
-    "nx": "22.6.3",
-    "typescript": "^5.9.3",
-    "typescript-eslint": "^8.58.0"
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.15.1",
+    "nx": "24.2.1",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.79.0"
   },
   "packageManager": "pnpm@10.33.0",
   "dependencies": {
-    "@typescript-eslint/parser": "^8.58.0"
+    "@typescript-eslint/parser": "^8.79.0"
   }
 }

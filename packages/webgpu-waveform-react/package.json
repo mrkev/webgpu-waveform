@@ -33,11 +33,12 @@
     "webgpu-waveform": "workspace:*"
   },
   "devDependencies": {
-    "@types/react": "^19.2.14",
-    "@types/react-dom": "^19.2.3",
-    "@webgpu/types": "^0.1.69",
-    "vite": "^8.0.3",
-    "vite-plugin-dts": "^4.5.4"
+    "@microsoft/api-extractor": "^7.61.2",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@webgpu/types": "^0.1.74",
+    "vite": "^8.4.6",
+    "vite-plugin-dts": "^5.1.2"
   },
   "homepage": "https://aykev.dev/webgpu-waveform/",
   "repository": {

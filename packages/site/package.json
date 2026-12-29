@@ -10,29 +10,28 @@
     "test": "echo 'no tests atm'"
   },
   "dependencies": {
-    "react": "^19.2.4",
-    "react-dom": "^19.2.4",
-    "react-error-boundary": "^6.1.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-error-boundary": "^6.1.7",
     "react-merge-refs": "^3.0.2",
-    "react-resizable": "^3.1.3",
+    "react-resizable": "^5.0.0",
     "webgpu-waveform": "workspace:*",
     "webgpu-waveform-react": "workspace:*"
   },
   "devDependencies": {
     "@mdx-js/rollup": "^3.1.1",
-    "@types/mdx": "^2.0.13",
-    "@types/node": "^25.5.0",
-    "@types/react": "^19.2.14",
-    "@types/react-dom": "^19.2.3",
-    "@types/react-resizable": "^3.0.8",
-    "@vitejs/plugin-react": "^6.0.1",
-    "@webgpu/types": "^0.1.69",
+    "@types/mdx": "^2.0.14",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "@webgpu/types": "^0.1.74",
     "concrete.css": "^3.1.0",
     "normalize.css": "^8.0.1",
     "react-github-btn": "^1.4.0",
     "rehype-highlight": "^7.0.2",
     "rehype-slug": "^6.0.0",
     "remixicon": "^4.9.1",
-    "vite": "^8.0.3"
+    "vite": "^8.4.6"
   }
 }

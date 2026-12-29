@@ -3363,7 +3363,6 @@ a {
   color: #646cff;
   /* text-decoration: inherit; */
 }
-
 a:hover {
   color: #535bf2;
 }
@@ -3381,7 +3380,6 @@ h1 {
   line-height: 1.1;
   margin: 0;
 }
-
 button {
   /* border-radius: 8px; */
   border: 1px solid transparent;
@@ -3394,11 +3392,9 @@ button {
   cursor: pointer;
   transition: border-color 0.25s;
 }
-
 button:hover {
   border-color: #646cff;
 }
-
 button:focus,
 button:focus-visible {
   outline: 4px auto -webkit-focus-ring-color;
@@ -3486,11 +3482,9 @@ h3::before {
   will-change: filter;
   transition: filter 300ms;
 }
-
 .logo:hover {
   filter: drop-shadow(0 0 2em #646cffaa);
 }
-
 .logo.react:hover {
   filter: drop-shadow(0 0 2em #61dafbaa);
 }
