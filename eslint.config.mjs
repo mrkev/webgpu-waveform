@@ -1,6 +1,5 @@
 import js from "@eslint/js";
 import tsParser from "@typescript-eslint/parser";
-import react from "eslint-plugin-react";
 import reactHooks from "eslint-plugin-react-hooks";
 import reactRefresh from "eslint-plugin-react-refresh";
 import { defineConfig } from "eslint/config";
@@ -14,18 +13,11 @@ export default defineConfig([
 
   js.configs.recommended,
   tseslint.configs.recommended,
-  react.configs.flat.recommended,
   reactHooks.configs.flat.recommended,
 
   {
     files: ["**/*.{ts,tsx,js,jsx}"],
-    settings: {
-      react: {
-        version: "19",
-      },
-    },
     plugins: {
-      react,
       "react-hooks": reactHooks,
       "react-refresh": reactRefresh,
     },
@@ -51,8 +43,6 @@ export default defineConfig([
       "@typescript-eslint/no-unused-expressions": "off",
       "@typescript-eslint/no-this-alias": "off",
       "@typescript-eslint/no-unnecessary-type-constraint": "off",
-      "react/react-in-jsx-scope": "off", // unnecessary for modern React
-      "react/no-children-prop": "off",
       "react-refresh/only-export-components": [
         "warn",
         {
