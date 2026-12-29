@@ -1,5 +1,11 @@
 # webgpu-waveform-react
 
+## 3.4.2
+
+### Patch Changes
+
+- ffd4fa4: Type the `GPUWaveform` ref as `HTMLCanvasElement`, keep it stable across renders, and run cleanup functions returned by callback refs
+
 ## 3.4.1
 
 ### Patch Changes
