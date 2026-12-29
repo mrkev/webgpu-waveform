@@ -1,5 +1,11 @@
-import { CanvasHTMLAttributes, forwardRef, useEffect, useRef } from "react";
-import { mergeRefs } from "react-merge-refs";
+import {
+  CanvasHTMLAttributes,
+  ForwardedRef,
+  forwardRef,
+  useEffect,
+  useRef,
+} from "react";
+import { useMergeRefs } from "react-merge-refs";
 import { useWaveformRenderer } from "./useWaveformRenderer";
 import { nullthrows } from "./useWebGPU";
 
@@ -19,9 +25,10 @@ export const GPUWaveform = forwardRef(function GPUWaveformImpl(
     offset?: number;
     color?: string;
   },
-  ref
+  ref: ForwardedRef<HTMLCanvasElement>
 ) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const mergedRef = useMergeRefs([canvasRef, ref]);
   const renderer = useWaveformRenderer(audioBuffer);
 
   useEffect(() => {
@@ -51,9 +58,7 @@ export const GPUWaveform = forwardRef(function GPUWaveformImpl(
 
   return (
     <canvas
-      ref={(cref) => {
-        mergeRefs([canvasRef, ref])(cref);
-      }}
+      ref={mergedRef}
       width={width}
       height={height}
       {...props}

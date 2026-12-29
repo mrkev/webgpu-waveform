@@ -11253,6 +11253,9 @@ function assignRef(ref, value) {
 	else if (ref) ref.current = value;
 }
 var mergeRefs = parseInt(import_react$1.version.split(".")[0], 10) >= 19 ? mergeRefsReact19 : mergeRefsReact16;
+function useMergeRefs(refs) {
+	return import_react$1.useMemo(() => mergeRefs(refs), refs);
+}
 var colors$1 = {
 	aliceblue: [
 		240,
@@ -14065,6 +14068,7 @@ function nullthrows$2(val, message) {
 }
 var GPUWaveform = import_react$1.forwardRef(function GPUWaveformImpl({ audioBuffer, scale, offset = 0, color = "#00FF00", width, height, ...props }, ref) {
 	const canvasRef = import_react$1.useRef(null);
+	const mergedRef = useMergeRefs([canvasRef, ref]);
 	const renderer = useWaveformRenderer(audioBuffer);
 	import_react$1.useEffect(() => {
 		if (renderer.status !== "ready") return;
@@ -14085,9 +14089,7 @@ var GPUWaveform = import_react$1.forwardRef(function GPUWaveformImpl({ audioBuff
 		children: renderer.error instanceof Error ? renderer.error.message : String(renderer.error)
 	});
 	return /* @__PURE__ */ import_jsx_runtime.jsx("canvas", {
-		ref: (cref) => {
-			mergeRefs([canvasRef, ref])(cref);
-		},
+		ref: mergedRef,
 		width,
 		height,
 		...props
